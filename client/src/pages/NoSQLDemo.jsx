@@ -2,12 +2,13 @@
 // Demonstrates embedding vs referencing and aggregation pipelines
 
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import PageContainer from '../components/PageContainer.jsx';
+import * as nosqlConcepts from '../demos/nosqlConcepts.js';
 import './NoSQLDemo.css';
 
 function NoSQLDemo() {
   const [activeTab, setActiveTab] = useState('embedding');
-  const nosqlConcepts = require('../demos/nosqlConcepts.js');
 
   const tabs = [
     { id: 'embedding', label: 'Embedding vs Referencing' },
@@ -31,6 +32,9 @@ function NoSQLDemo() {
               {tab.label}
             </button>
           ))}
+          <Link to="/concepts/mongo-indexing" className="demo-tab-link">
+            Indexing & Query Performance →
+          </Link>
         </div>
 
         {/* Tab Content */}

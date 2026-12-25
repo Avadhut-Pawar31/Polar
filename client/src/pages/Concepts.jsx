@@ -154,6 +154,22 @@ const bonusConcepts = [
     implementation: 'server/src/ssr.js',
     demo: <Link to="/ssr-demo">SSR Demo</Link>,
     file: 'server/src/ssr.js'
+  },
+  {
+    id: 19,
+    name: 'Indexing for Query Performance (Mongo)',
+    description: 'Single-field, compound (ESR), multikey, text, partial, and TTL indexes with COLLSCAN vs IXSCAN benchmarks',
+    implementation: 'database/mongo-indexes.js, server/src/db/mongo.js, server/src/services/mongoIndexService.js',
+    demo: <Link to="/concepts/mongo-indexing">MongoDB Indexing Demo</Link>,
+    file: 'docs/concepts/19-mongo-indexing-performance.md'
+  },
+  {
+    id: 20,
+    name: 'Streaming Responses',
+    description: 'Incremental HTTP delivery with SSE (text/event-stream), chunked NDJSON, and Node.js Readable pipeline()',
+    implementation: 'server/src/controllers/streamController.js, client/src/api/streamApi.js',
+    demo: <Link to="/concepts/streaming">Streaming Responses Demo</Link>,
+    file: 'docs/concepts/20-streaming-responses.md'
   }
 ];
 

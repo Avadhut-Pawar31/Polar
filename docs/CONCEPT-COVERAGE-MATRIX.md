@@ -20,6 +20,8 @@ This matrix confirms complete rubric compliance, real implementation, runtime de
 | 12 | **Async Data Fetching** | YES | YES | YES | YES | [`client/src/api/projectApi.js`](file:///c:/Users/hardi/Hexa/client/src/api/projectApi.js) | **YES** |
 | 13 | **React Component Composition** | YES | YES | YES | YES | [`client/src/components/EmptyState.jsx`](file:///c:/Users/hardi/Hexa/client/src/components/EmptyState.jsx) | **YES** |
 | 14 | **JavaScript Event Loop** | YES | YES | YES | YES | [`client/src/pages/EventLoopDemo.jsx`](file:///c:/Users/hardi/Hexa/client/src/pages/EventLoopDemo.jsx) | **YES** |
+| 15 | **Indexing for Query Performance (Mongo)** | YES | YES | YES | YES | `database/mongo-indexes.js`, `server/src/services/mongoIndexService.js` | **YES** |
+| 16 | **Streaming Responses** | YES | YES | YES | YES | `server/src/controllers/streamController.js`, `client/src/api/streamApi.js` | **YES** |
 
 ---
 

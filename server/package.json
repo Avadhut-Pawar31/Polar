@@ -21,6 +21,7 @@
     "express": "^4.21.0",
     "helmet": "^7.0.0",
     "jsonwebtoken": "^9.0.2",
+    "mongodb": "^6.9.0",
     "mongoose": "^8.2.0",
     "node-cron": "^3.0.3",
     "pg": "^8.12.0",

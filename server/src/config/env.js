@@ -20,6 +20,10 @@ const config = {
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
   nodeEnv: process.env.NODE_ENV || 'development',
 
+  // MongoDB Configuration (optional - used for indexing & query performance demos)
+  mongoUri: process.env.MONGODB_URI || '',
+  mongoDbName: process.env.MONGODB_DB_NAME || 'hexa',
+
   // Redis Configuration
   redisUrl: process.env.REDIS_URL || 'redis://localhost:6379',
 

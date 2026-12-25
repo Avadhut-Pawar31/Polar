@@ -10,6 +10,8 @@ import taskRoutes from './routes/taskRoutes.js';
 import projectRoutes from './routes/projectRoutes.js';
 import paymentRoutes from './routes/paymentRoutes.js';
 import nosqlRoutes from './routes/nosqlRoutes.js';
+import mongoIndexRoutes from './routes/mongoIndexRoutes.js';
+import streamRoutes from './routes/streamRoutes.js';
 import sanitizeMiddleware from './middleware/sanitizeInput.js';
 import errorHandler from './middleware/errorHandler.js';
 import notFound from './middleware/notFound.js';
@@ -54,6 +56,8 @@ app.use('/api/tasks', taskRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/payment', paymentRoutes);
 app.use('/api/nosql', nosqlRoutes);
+app.use('/api/mongo-indexes', mongoIndexRoutes);
+app.use('/api/stream', streamRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
