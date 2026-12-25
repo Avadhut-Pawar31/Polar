@@ -25,6 +25,8 @@ This matrix confirms 100% implementation, integration, runtime execution, and ma
 | 17 | **JavaScript async/await** | Frontend | YES | YES | YES | [`client/src/api/projectApi.js`](file:///c:/Users/hardi/Hexa/client/src/api/projectApi.js) | **YES** |
 | 18 | **Schema Modeling (Mongo)** | NoSQL (Mongo) | YES | YES | YES | [`server/src/nosql/models/User.js`](file:///c:/Users/hardi/Hexa/server/src/nosql/models/User.js) | **YES** |
 | 19 | **JavaScript Event Loop** | Frontend | YES | YES | YES | [`client/src/pages/EventLoopDemo.jsx`](file:///c:/Users/hardi/Hexa/client/src/pages/EventLoopDemo.jsx) | **YES** |
+| 20 | **Indexing for Query Performance (Mongo)** | NoSQL (Mongo) | YES | YES | YES | `server/src/nosql/models/EmbeddedPost.js`, `database/mongo-indexes.js`, `server/src/services/mongoIndexService.js` | **YES** |
+| 21 | **Streaming Responses** | System & Integration | YES | YES | YES | `server/src/controllers/streamController.js`, `client/src/api/streamApi.js` | **YES** |
 
 ---
 

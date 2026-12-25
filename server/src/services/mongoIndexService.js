@@ -3,7 +3,7 @@
 // explain('executionStats') or a deterministic in-process indexed benchmark
 // when MongoDB is not configured locally.
 
-import { performance } from 'node:perf_hooks';
+import { performance } from 'perf_hooks';
 import {
   MONGO_INDEX_DEFINITIONS,
   getMongoDb,

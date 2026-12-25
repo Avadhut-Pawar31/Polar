@@ -66,4 +66,40 @@ router.get('/indexes', (req, res) => {
   });
 });
 
+// GET /api/nosql/explain - Runs Mongoose explain('executionStats') when connected
+router.get('/explain', async (req, res, next) => {
+  try {
+    const category = String(req.query.category || 'General');
+    const explainStats = await EmbeddedPost.find({ category })
+      .sort({ createdAt: -1 })
+      .limit(20)
+      .explain('executionStats');
+
+    res.status(200).json({
+      concept: 'MongoDB Indexing explain("executionStats")',
+      filter: { category },
+      executionStats: explainStats
+    });
+  } catch (err) {
+    res.status(503).json({
+      error: 'MongoDB not connected; see /api/mongo-indexes/benchmark for index comparison.',
+      details: err.message
+    });
+  }
+});
+
+// POST /api/nosql/indexes/sync - Ensures Mongoose indexes exist on MongoDB collections
+router.post('/indexes/sync', async (req, res) => {
+  try {
+    await Promise.all([
+      User.createIndexes(),
+      EmbeddedPost.createIndexes(),
+      ReferencedPost.createIndexes()
+    ]);
+    res.status(200).json({ message: 'Mongoose indexes synchronized successfully.' });
+  } catch (err) {
+    res.status(503).json({ error: 'MongoDB not connected.', details: err.message });
+  }
+});
+
 export default router;

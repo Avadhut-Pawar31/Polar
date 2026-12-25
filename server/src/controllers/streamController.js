@@ -4,8 +4,8 @@
 //   2. Chunked NDJSON stream  - application/x-ndjson with backpressure handling
 //   3. Node.js Readable + pipeline() - streaming text/CSV directly to HTTP response
 
-import { Readable } from 'node:stream';
-import { pipeline } from 'node:stream/promises';
+import { Readable } from 'stream';
+import { pipeline } from 'stream/promises';
 
 function delay(ms, signal) {
   return new Promise((resolve, reject) => {
@@ -105,7 +105,7 @@ const streamController = {
       }
     });
 
-    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+    res.setHeader('Content-Type', 'text/event-stream');
     res.setHeader('Cache-Control', 'no-cache, no-transform');
     res.setHeader('Connection', 'keep-alive');
     res.setHeader('X-Accel-Buffering', 'no');
@@ -169,7 +169,7 @@ const streamController = {
       }
     });
 
-    res.setHeader('Content-Type', 'application/x-ndjson; charset=utf-8');
+    res.setHeader('Content-Type', 'application/x-ndjson');
     res.setHeader('Cache-Control', 'no-cache, no-transform');
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('X-Accel-Buffering', 'no');
