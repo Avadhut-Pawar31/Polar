@@ -2,6 +2,7 @@
 import express from 'express';
 import EmbeddedPost from '../nosql/models/EmbeddedPost.js';
 import ReferencedPost from '../nosql/models/ReferencedPost.js';
+import User from '../nosql/models/User.js';
 
 const router = express.Router();
 
@@ -50,6 +51,19 @@ router.get('/referencing', async (req, res, next) => {
   } catch (err) {
     next(err);
   }
+});
+
+// GET /api/nosql/indexes - Returns Mongoose schema indexes for query performance
+router.get('/indexes', (req, res) => {
+  res.status(200).json({
+    concept: 'Indexing for Query Performance (Mongo)',
+    models: {
+      User: User.schema.indexes(),
+      EmbeddedPost: EmbeddedPost.schema.indexes(),
+      ReferencedPost: ReferencedPost.schema.indexes()
+    },
+    benchmarkEndpoint: '/api/mongo-indexes/benchmark'
+  });
 });
 
 export default router;

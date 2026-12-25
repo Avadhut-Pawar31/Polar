@@ -17,4 +17,16 @@ const embeddedPostSchema = new mongoose.Schema({
   createdAt: { type: Date, default: Date.now }
 });
 
+// Compound index for category filtering sorted by newest first (ESR rule)
+embeddedPostSchema.index(
+  { category: 1, createdAt: -1 },
+  { name: 'idx_embedded_posts_category_created' }
+);
+
+// Text index for full-text search across title and content
+embeddedPostSchema.index(
+  { title: 'text', content: 'text' },
+  { name: 'idx_embedded_posts_text' }
+);
+
 export default mongoose.models.EmbeddedPost || mongoose.model('EmbeddedPost', embeddedPostSchema);

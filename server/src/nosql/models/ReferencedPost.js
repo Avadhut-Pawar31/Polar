@@ -14,4 +14,10 @@ const referencedPostSchema = new mongoose.Schema({
   createdAt: { type: Date, default: Date.now }
 });
 
+// Compound index for efficient author feed lookups sorted by newest first
+referencedPostSchema.index(
+  { author: 1, createdAt: -1 },
+  { name: 'idx_referenced_posts_author_created' }
+);
+
 export default mongoose.models.ReferencedPost || mongoose.model('ReferencedPost', referencedPostSchema);
